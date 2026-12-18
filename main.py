@@ -20,10 +20,16 @@ def output_path() -> Path:
     return Path("/output/entry.txt")
 
 
+def validate(line: str) -> None:
+    assert 1 <= len(line) <= 160, f"line length {len(line)} outside 1-160"
+    assert "\n" not in line and "\r" not in line, "line must be a single line"
+    assert line.strip(), "line must not be blank"
+    assert line.endswith("."), "line must be exactly one sentence ending with '.'"
+    assert ". " not in line, "line must be exactly one sentence (no '. ' in the middle)"
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, f"line length {len(LINE)} outside 1-160"
-    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
-    assert LINE.strip(), "line must not be blank"
+    validate(LINE)
 
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
